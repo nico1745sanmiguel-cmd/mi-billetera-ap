@@ -81,7 +81,7 @@ export const VacationsProvider = ({ children }) => {
                 dailyBudget: Number(payload.dailyBudget) || 0,
                 includeInMonthlyBudget: payload.includeInMonthlyBudget !== false,
                 extraTravelers: Array.isArray(payload.extraTravelers) ? payload.extraTravelers : [],
-                expenses: [],
+                expenses: Array.isArray(payload.initialExpenses) ? payload.initialExpenses : [],
                 itinerary: [],
                 packingList: [],
                 notes: payload.notes || '',
