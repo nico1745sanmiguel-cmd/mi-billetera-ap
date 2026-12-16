@@ -10,6 +10,7 @@ import { SavingsProvider } from './context/SavingsContext';
 import { MobilityProvider } from './context/MobilityContext';
 import { SalaryProvider } from './context/SalaryContext';
 import { NotesProvider } from './context/NotesContext';
+import { VacationsProvider } from './context/VacationsContext';
 import ErrorBoundary from './Components/UI/ErrorBoundary';
 
 export default function AppProviders({ children }) {
@@ -24,11 +25,13 @@ export default function AppProviders({ children }) {
                                     <MobilityProvider>
                                         <SalaryProvider>
                                             <NotesProvider>
-                                                <BrowserRouter>
-                                                    <ErrorBoundary>
-                                                        {children}
-                                                    </ErrorBoundary>
-                                                </BrowserRouter>
+                                                <VacationsProvider>
+                                                    <BrowserRouter>
+                                                        <ErrorBoundary>
+                                                            {children}
+                                                        </ErrorBoundary>
+                                                    </BrowserRouter>
+                                                </VacationsProvider>
                                             </NotesProvider>
                                         </SalaryProvider>
                                     </MobilityProvider>

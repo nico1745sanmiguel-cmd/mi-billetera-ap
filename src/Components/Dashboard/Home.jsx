@@ -22,6 +22,8 @@ import { useAuth } from '../../context/AuthContext';
 import { useCards } from '../../context/CardsContext';
 import { useSupermarket } from '../../context/SupermarketContext';
 import { useServices } from '../../context/ServicesContext';
+import { useVacations } from '../../context/VacationsContext';
+import { calculateVacationBudgetSummary, doesVacationApplyToMonth } from '../../utils/vacationUtils';
 import { savePreferences } from '../../services/preferencesService';
 
 const SplitSummaryWidget = React.lazy(() => import('./Widgets/SplitSummaryWidget'));
@@ -33,6 +35,7 @@ const NotificationsModal = React.lazy(() => import('./Widgets/NotificationsModal
 const MobilityWidget = React.lazy(() => import('./Widgets/MobilityWidget'));
 const SalaryWidget = React.lazy(() => import('./Widgets/SalaryWidget'));
 const PlannerWidget = React.lazy(() => import('./Widgets/PlannerWidget'));
+const VacationsWidget = React.lazy(() => import('./Widgets/VacationsWidget'));
 const SkinsModal = React.lazy(() => import('./Skins/SkinsModal'));
 const WPTileGrid = React.lazy(() => import('./Skins/WindowsPhone/WPTileGrid'));
 import { isModuleEnabled } from '../../utils/modulesUtils';
@@ -103,6 +106,7 @@ const Home = memo(({ onLogout, notifications = EMPTY_ARRAY, onCardClick }) => {
     const { cards, transactions } = useCards();
     const { superItems: supermarketItems, freshItems } = useSupermarket();
     const { services } = useServices();
+    const { vacations } = useVacations();
     const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
     const [isSkinsOpen, setIsSkinsOpen] = useState(false);
 
@@ -212,8 +216,27 @@ const Home = memo(({ onLogout, notifications = EMPTY_ARRAY, onCardClick }) => {
     }, [services, cardsWithDebt, targetMonthKey]);
 
     const superEnabled = isModuleEnabled('supermarket');
-    const totalNeed = (services || []).reduce((acc, s) => acc + (Number(s.amount) || 0), 0) + (cardsWithDebt || []).reduce((acc, c) => acc + (Number(c.currentDebt) || 0), 0) + (superEnabled ? (Number(superData.totalBudget) || 0) : 0);
-    const totalPaid = (services || []).filter(s => s.paidPeriods?.includes(targetMonthKey)).reduce((acc, s) => acc + (Number(s.amount) || 0), 0) + (cardsWithDebt || []).filter(c => c.paidPeriods?.includes(targetMonthKey)).reduce((acc, c) => acc + (Number(c.currentDebt) || 0), 0) + (superEnabled ? (Number(superData.realSpent) || 0) : 0);
+    const vacationsEnabled = isModuleEnabled('vacations');
+    const vacationsMonthTotals = useMemo(() => {
+        if (!vacationsEnabled || !vacations || vacations.length === 0) {
+            return { need: 0, paid: 0 };
+        }
+        return vacations
+            .filter((v) => doesVacationApplyToMonth(v, targetMonthKey))
+            .reduce(
+                (acc, v) => {
+                    const s = calculateVacationBudgetSummary(v);
+                    return {
+                        need: acc.need + s.effectiveNeed,
+                        paid: acc.paid + s.expensesTotalPaid,
+                    };
+                },
+                { need: 0, paid: 0 }
+            );
+    }, [vacationsEnabled, vacations, targetMonthKey]);
+
+    const totalNeed = (services || []).reduce((acc, s) => acc + (Number(s.amount) || 0), 0) + (cardsWithDebt || []).reduce((acc, c) => acc + (Number(c.currentDebt) || 0), 0) + (superEnabled ? (Number(superData.totalBudget) || 0) : 0) + vacationsMonthTotals.need;
+    const totalPaid = (services || []).filter(s => s.paidPeriods?.includes(targetMonthKey)).reduce((acc, s) => acc + (Number(s.amount) || 0), 0) + (cardsWithDebt || []).filter(c => c.paidPeriods?.includes(targetMonthKey)).reduce((acc, c) => acc + (Number(c.currentDebt) || 0), 0) + (superEnabled ? (Number(superData.realSpent) || 0) : 0) + vacationsMonthTotals.paid;
     const showMoney = (amount) => privacyMode ? '****' : formatMoney(amount);
 
     const criticalAlert = useMemo(() => {
@@ -295,6 +318,7 @@ const Home = memo(({ onLogout, notifications = EMPTY_ARRAY, onCardClick }) => {
         ...(isModuleEnabled('agenda') ? { agenda: (size) => <AgendaWidget currentDate={currentDate} privacyMode={privacyMode} setView={(path) => navigate(`/${path}`)} onTogglePaid={handleToggleAgendaPaid} size={size} targetMonthKey={targetMonthKey} targetMonthVal={targetMonthVal} /> } : {}),
         ...(isModuleEnabled('supermarket') ? { super_actions: (size) => <SuperActionsWidget size={size} privacyMode={privacyMode} setView={(path) => navigate(`/${path}`)} targetMonthKey={targetMonthKey} /> } : {}),
         ...(isModuleEnabled('planner') ? { planner_access: (size) => <PlannerWidget setView={(path) => navigate(`/${path}`)} size={size} /> } : {}),
+        ...(isModuleEnabled('vacations') ? { vacations: (size) => <VacationsWidget setView={(path) => navigate(`/${path}`)} size={size} privacyMode={privacyMode} targetMonthKey={targetMonthKey} /> } : {}),
     };
 
     // Normalizar: widgets que no son función se envuelven para API uniforme

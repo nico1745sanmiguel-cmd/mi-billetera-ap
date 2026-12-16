@@ -38,6 +38,7 @@ const CardsDashboard    = lazy(() => import('./Components/Cards/CardsDashboard')
 const ModulesSettings   = lazy(() => import('./Components/Settings/ModulesSettings'));
 const ModuleDetailSettings = lazy(() => import('./Components/Settings/ModuleDetailSettings'));
 const NotesDashboard = lazy(() => import('./Components/Notes/NotesDashboard'));
+const VacationsDashboard = lazy(() => import('./Components/Vacations/VacationsDashboard'));
 
 const LazyLoader = () => (
     <div className="flex justify-center items-center h-40 animate-pulse">
@@ -298,6 +299,13 @@ export default function App() {
                                         isModuleEnabled('notes') ? 
                                         <ErrorBoundary moduleName="Notas">
                                             <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.2 }}><NotesDashboard onBack={() => { if (window.history.state && window.history.state.idx > 0) { navigate(-1); } else { navigate('/dashboard'); } }} /></m.div>
+                                        </ErrorBoundary> : <Navigate to="/dashboard" replace />
+                                    } />
+
+                                    <Route path="/vacations" element={
+                                        isModuleEnabled('vacations') ? 
+                                        <ErrorBoundary moduleName="Vacaciones">
+                                            <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.2 }}><VacationsDashboard onBack={() => navigate('/dashboard')} /></m.div>
                                         </ErrorBoundary> : <Navigate to="/dashboard" replace />
                                     } />
                                     

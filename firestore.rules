@@ -71,7 +71,7 @@ service cloud.firestore {
           'transactions', 'cards', 'supermarket_items', 'fresh_purchases',
           'services', 'planner_categories', 'contributions',
           'savings_transactions', 'savings_goals', 'savings_asset_prices',
-          'savings_stop_losses', 'savings_carteras', 'merchant_aliases'
+          'savings_stop_losses', 'savings_carteras', 'merchant_aliases', 'vacations'
         ] &&
         (
           // Consulta o documento por Hogar (si el usuario pertenece a este hogar)
@@ -87,7 +87,7 @@ service cloud.firestore {
           'transactions', 'cards', 'supermarket_items', 'fresh_purchases',
           'services', 'planner_categories', 'contributions',
           'savings_transactions', 'savings_goals', 'savings_asset_prices',
-          'savings_stop_losses', 'savings_carteras', 'merchant_aliases'
+          'savings_stop_losses', 'savings_carteras', 'merchant_aliases', 'vacations'
         ] &&
         (
           (request.resource.data.householdId != null && request.resource.data.householdId == getUserHouseholdId()) ||
@@ -100,7 +100,7 @@ service cloud.firestore {
           'transactions', 'cards', 'supermarket_items', 'fresh_purchases',
           'services', 'planner_categories', 'contributions',
           'savings_transactions', 'savings_goals', 'savings_asset_prices',
-          'savings_stop_losses', 'savings_carteras', 'merchant_aliases'
+          'savings_stop_losses', 'savings_carteras', 'merchant_aliases', 'vacations'
         ] &&
         (
           (resource.data.householdId != null && resource.data.householdId == getUserHouseholdId()) ||

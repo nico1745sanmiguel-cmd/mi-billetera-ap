@@ -40,7 +40,7 @@ export const AGENDA_MAX_ITEMS = 3;
  * Orden por defecto de los widgets del dashboard.
  * El usuario puede reordenarlos con drag & drop, y su orden se guarda en localStorage.
  */
-export const DEFAULT_WIDGET_ORDER = ['target', 'mobility', 'salary', 'savings_summary', 'split_summary', 'cards', 'agenda', 'super_actions', 'planner_access'];
+export const DEFAULT_WIDGET_ORDER = ['target', 'vacations', 'mobility', 'salary', 'savings_summary', 'split_summary', 'cards', 'agenda', 'super_actions', 'planner_access'];
 
 /**
  * Tamaños por defecto de los widgets. Todos comienzan en 'full'.
@@ -114,6 +114,7 @@ export const COLLECTIONS = {
     MOBILITY_SESSIONS:  'mobility_sessions',
     MOBILITY_EXPENSES:  'mobility_expenses',
     NOTES:            'notes',
+    VACATIONS:        'vacations',
 };
 
 // ─── CACHE KEYS ───────────────────────────────────────────────────────────────
@@ -136,4 +137,5 @@ export const CACHE_KEYS = {
     ENABLED_MODULES: 'enabled_modules',
     NOTES:        'notes',
     PLANNER_SETTINGS: 'planner_settings',
+    VACATIONS:    'vacations',
 };

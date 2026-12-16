@@ -1,4 +1,4 @@
-import { Briefcase, Car, ShoppingCart, CreditCard, TrendingUp, Users, CalendarDays, ListTodo, PieChart, StickyNote } from 'lucide-react';
+import { Briefcase, Car, ShoppingCart, CreditCard, TrendingUp, Users, CalendarDays, ListTodo, PieChart, StickyNote, Palmtree } from 'lucide-react';
 
 export const AVAILABLE_MODULES = [
     {
@@ -99,6 +99,16 @@ export const AVAILABLE_MODULES = [
         color: 'from-yellow-400 to-amber-500',
         iconBg: 'bg-yellow-100',
         iconColor: 'text-yellow-600',
+        badge: 'Nuevo',
+    },
+    {
+        id: 'vacations',
+        label: 'Vacaciones',
+        description: 'Planificá viajes en familia: presupuesto completo (combustible, peajes, alojamiento), itinerario por días y equipaje por persona.',
+        icon: Palmtree,
+        color: 'from-cyan-500 to-teal-600',
+        iconBg: 'bg-cyan-100',
+        iconColor: 'text-cyan-600',
         badge: 'Nuevo',
     },
 ];
